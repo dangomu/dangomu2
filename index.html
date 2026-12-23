@@ -1852,6 +1852,41 @@ html[lang="en"] .logo-line{color:#fff}
   .pin-slots.wrong .pin-slot{animation:none}
 }
 
+/* ----- hidden 「ナダル」 message: アヌス＆ポヌス + floating hearts ----- */
+.no-results.nadal-scene{overflow:hidden;text-align:center;padding:30px 20px 46px}
+.nadal-hearts{position:absolute;inset:0;pointer-events:none}
+.nadal-hearts span{
+  position:absolute;left:var(--x);bottom:-44px;line-height:1;
+  font-size:var(--s);color:var(--ut-red);opacity:0;
+  text-shadow:2px 2px 0 rgba(0,0,0,.6);
+  animation:nadalHeartFloat var(--t) ease-in infinite;animation-delay:var(--d);
+}
+.nadal-hearts span:nth-child(3n){color:#ff7eb6}
+.nadal-hearts span:nth-child(4n){color:var(--ut-yellow)}
+@keyframes nadalHeartFloat{
+  0%{transform:translate(0,0) rotate(-9deg) scale(.65);opacity:0}
+  10%{opacity:.95}
+  30%{transform:translate(13px,-170px) rotate(7deg) scale(.9)}
+  55%{transform:translate(-11px,-320px) rotate(-7deg) scale(1)}
+  80%{transform:translate(10px,-460px) rotate(8deg) scale(1.05);opacity:.9}
+  100%{transform:translate(-4px,-580px) rotate(-5deg) scale(1.1);opacity:0}
+}
+.nadal-guides{
+  position:relative;display:flex;align-items:flex-end;justify-content:center;
+  gap:clamp(10px,4vw,44px);
+}
+.nadal-guides img{display:block;height:auto;animation:spriteBob 2.6s steps(2) infinite}
+.nadal-guides .nadal-anus{width:clamp(118px,26vw,196px)}
+.nadal-guides .nadal-ponus{width:clamp(148px,33vw,248px);animation-delay:1.3s}
+.nadal-message{
+  position:relative;margin:14px 0 0;
+  font-size:clamp(24px,5.6vw,36px);line-height:1.85;letter-spacing:.06em;
+}
+@media (prefers-reduced-motion:reduce){
+  .nadal-hearts span{animation:none;bottom:auto;top:var(--y);opacity:.85}
+  .nadal-guides img{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -4543,9 +4578,35 @@ function renderCharacters() {
   if (filtered.length === 0) {
     grid.innerHTML = '<div class="dq-window no-results"></div>';
     /* hidden message: only on an exact 「ナダル」 search */
-    const message = keyword === "ナダル"
-      ? "大悟、粗品、大泉<br>チンフレのみんな<br>だいすき！！"
-      : (hashLine(t("noResultsLines"), keyword) || t("noResults"));
+    if (keyword === "ナダル") {
+      const box = grid.firstChild;
+      box.classList.add("nadal-scene");
+      const hearts = [[3,16,22],[10,62,16],[17,30,29],[25,78,18],[32,12,20],
+        [40,54,15],[47,26,27],[54,70,17],[61,15,21],[68,58,30],[75,33,16],
+        [82,74,24],[88,20,18],[93,50,26]]
+        .map((h, i) => '<span style="--x:' + h[0] + '%;--y:' + h[1] + '%;--s:' + h[2] +
+          'px;--t:' + (4.6 + (i % 5) * 0.55).toFixed(2) + 's;--d:-' +
+          (i * 0.62).toFixed(2) + 's">♥</span>').join("");
+      box.innerHTML =
+        '<div class="nadal-hearts" aria-hidden="true">' + hearts + '</div>' +
+        '<div class="nadal-guides" aria-hidden="true">' +
+          '<img class="nadal-anus" alt=""><img class="nadal-ponus" alt="">' +
+        '</div>' +
+        '<p class="nadal-message">大悟、粗品、大泉<br>チンフレのみんな<br>だいすき！！</p>' +
+        '<span class="next-mark">▼</span>';
+      /* reuse the guide images from the title screen (lazy loading stays as-is) */
+      const guideSources = [document.querySelector(".mascot-gold img"),
+                            document.querySelector(".mascot-veil img")];
+      box.querySelectorAll(".nadal-guides img").forEach((img, i) => {
+        const source = guideSources[i];
+        if (!source) return;
+        if (source.getAttribute("src")) img.src = source.getAttribute("src");
+        else if (source.dataset.b64 && typeof setImageSrc === "function")
+          setImageSrc(img, source.dataset.b64);
+      });
+      return;
+    }
+    const message = hashLine(t("noResultsLines"), keyword) || t("noResults");
     grid.firstChild.innerHTML = message + '<span class="next-mark">▼</span>';
     return;
   }
