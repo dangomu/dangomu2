@@ -4542,7 +4542,11 @@ function renderCharacters() {
 
   if (filtered.length === 0) {
     grid.innerHTML = '<div class="dq-window no-results"></div>';
-    grid.firstChild.innerHTML = (hashLine(t("noResultsLines"), keyword) || t("noResults")) + '<span class="next-mark">▼</span>';
+    /* hidden message: only on an exact 「ナダル」 search */
+    const message = keyword === "ナダル"
+      ? "大悟、粗品、大泉<br>チンフレのみんな<br>だいすき！！"
+      : (hashLine(t("noResultsLines"), keyword) || t("noResults"));
+    grid.firstChild.innerHTML = message + '<span class="next-mark">▼</span>';
     return;
   }
 
