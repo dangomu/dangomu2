@@ -1887,6 +1887,39 @@ html[lang="en"] .logo-line{color:#fff}
   .nadal-guides img{animation:none}
 }
 
+/* ----- hidden 「粗品」 birthday message: picture + floating stars & hearts ----- */
+.no-results.naru-scene{overflow:hidden;text-align:center;padding:30px 20px 46px}
+.naru-sparkles{position:absolute;inset:0;pointer-events:none}
+.naru-sparkles span{
+  position:absolute;left:var(--x);bottom:-44px;line-height:1;
+  font-size:var(--s);color:var(--ut-red);opacity:0;
+  text-shadow:2px 2px 0 rgba(0,0,0,.6);
+  animation:nadalHeartFloat var(--t) ease-in infinite;animation-delay:var(--d);
+}
+.naru-sparkles span.star{color:var(--ut-yellow)}
+.naru-sparkles span.pink{color:#ff7eb6}
+.naru-photo{
+  position:relative;width:min(420px,82vw);margin:0 auto;
+  border:4px solid #fff;background:#fff;padding:8px;
+  box-shadow:6px 6px 0 rgba(0,0,0,.45);
+  transform:rotate(-1.2deg);
+}
+.naru-photo img{width:100%;height:auto}
+.naru-title{
+  position:relative;margin:22px 0 0;
+  font-size:clamp(28px,6.4vw,42px);line-height:1.5;letter-spacing:.05em;
+  color:var(--ut-yellow);text-shadow:3px 3px 0 rgba(0,0,0,.6);
+}
+.naru-title .naru-heart{color:#ff7eb6}
+.naru-message{
+  position:relative;margin:14px auto 0;max-width:640px;
+  font-size:clamp(19px,4.4vw,25px);line-height:1.95;letter-spacing:.05em;
+  text-align:left;
+}
+@media (prefers-reduced-motion:reduce){
+  .naru-sparkles span{animation:none;bottom:auto;top:var(--y);opacity:.85}
+}
+
 </style>
 </head>
 <body>
@@ -4604,6 +4637,30 @@ function renderCharacters() {
         else if (source.dataset.b64 && typeof setImageSrc === "function")
           setImageSrc(img, source.dataset.b64);
       });
+      return;
+    }
+    /* hidden birthday message: only on an exact 「粗品」 search */
+    if (keyword === "粗品") {
+      const box = grid.firstChild;
+      box.classList.add("naru-scene");
+      const sparkles = [[3,16,24],[9,58,17],[15,30,30],[22,78,19],[29,12,22],
+        [36,54,16],[43,26,28],[50,70,18],[57,15,23],[64,58,31],[71,33,17],
+        [78,74,25],[85,20,19],[91,50,27],[96,38,16]]
+        .map((h, i) => {
+          const star = i % 2 === 0;
+          return '<span class="' + (star ? "star" : (i % 3 === 0 ? "pink" : "")) +
+            '" style="--x:' + h[0] + '%;--y:' + h[1] + '%;--s:' + h[2] +
+            'px;--t:' + (4.8 + (i % 5) * 0.55).toFixed(2) + 's;--d:-' +
+            (i * 0.58).toFixed(2) + 's">' + (star ? "★" : "♥") + '</span>';
+        }).join("");
+      box.innerHTML =
+        '<div class="naru-sparkles" aria-hidden="true">' + sparkles + '</div>' +
+        '<div class="naru-photo"><img alt="ケーキを持つ猫耳の男の子"></div>' +
+        '<p class="naru-title">Happy Birthday naru <span class="naru-heart">♡</span></p>' +
+        '<p class="naru-message">いつも優しくてステキなキャラを生み出してるなるちゃん！私の中ではお姉さんみたいっていつも思っています♡たくさんかっこいい旦那とかわいい嫁をくれてありがとう♡ステキな１年になりますように！</p>' +
+        '<span class="next-mark">▼</span>';
+      /* lazy-load the birthday picture the same way as the other images */
+      setImageSrc(box.querySelector(".naru-photo img"), "assets/naru-birthday.webp.txt");
       return;
     }
     const message = hashLine(t("noResultsLines"), keyword) || t("noResults");
