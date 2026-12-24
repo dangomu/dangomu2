@@ -2173,6 +2173,25 @@ extremely wide voluminous black sleeves, oversized gathered sleeves, heavy drape
 },
 {
   category: "oc",
+  name: "Mira",
+  partner: false,
+  japanese: "ミラ",
+  reading: "ミラ",
+  image: "assets/mira.webp.txt",
+  gender: "女性",
+  age: "不明",
+  height: "167cm",
+  personality: "気が強く、ツンとしている。女だからと舐められるのが嫌い。",
+  details: "ブチハイエナ獣人\nコバルトブルーの瞳。ふっくらとした唇に、口元には黒子。髪にはコバルトブルーの斑柄がある。",
+  prompt: `girl, adult woman, solo, feminine soft physique, slender waist, soft feminine curves,
+[Face & Eyes] cobalt blue eyes, slightly droopy eyes, 1.3::thin eyebrows, slender eyebrows::, long eyelashes, plump lips, beauty mark near the mouth,
+[Hair] 1.3::short bob haircut::, golden blonde hair, irregular cobalt blue spots scattered throughout the hair, distinct cobalt blue leopard-like spots,
+[Ears & Tail] 1.3::yellow hyena ears::, cobalt blue inner ears, small silver diamond-shaped earring on the right hyena ear, hyena tail, yellow tail matching the ears,
+[Accessories] long nails, cobalt blue nail polish, simple silver necklace with a claw-shaped pendant, silver rings,
+[Outfit] black high-neck bodysuit, white fully fur-covered coat, fluffy white fur, tight black velvet mini skirt, subtle leopard spots on the velvet fabric, white belt, silver belt buckle, white knee-high lace-up heeled boots`
+},
+{
+  category: "oc",
   name: "Kasim",
   partner: false,
   japanese: "カシム",
@@ -3202,6 +3221,16 @@ const CHAR_I18N = {
     ko: {
       personality: "자신의 의지를 굽히지 않는 완고함. 인간이 되는 것을 꿈꾸지만, 될 수 없다는 것도 자각하고 있다. 레비에게 감사와 호감이 있기 때문에, 대등해지고 싶어 인간을 동경한다.",
       details: "레비에게 만들어진 흡혈귀. 레비의 피로밖에 살아갈 수 없다."
+    }
+  },
+  "Mira": {
+    en: {
+      personality: "Strong-willed and aloof. She hates being looked down on just for being a woman.",
+      details: "Spotted hyena beastfolk\nCobalt blue eyes. Plump lips, with a beauty mark near her mouth. Her hair has cobalt blue spots."
+    },
+    ko: {
+      personality: "기가 세고 쌀쌀맞다. 여자라고 얕잡아 보는 것을 싫어한다.",
+      details: "점박이하이에나 수인\n코발트블루 눈동자. 도톰한 입술에, 입가에는 점이 있다. 머리카락에는 코발트블루 얼룩무늬가 있다."
     }
   },
   "Kasim": {
@@ -4236,6 +4265,47 @@ const CHAR_LINES = {
         ["……멋대로 만지지 마.", "* {name}을(를) 쓰다듬었다.\n　미간을 찌푸렸지만 뿌리치지는 않는다."],
         ["……뭐, 됐어.", "* {name}을(를) 쓰다듬었다.\n　완고한데도 표정이 조금 풀렸다."],
         ["……♥", "* {name}을(를) 쓰다듬었다.\n　대등하게 대해주는 것이 기쁜지도 모른다."]
+      ]
+    }
+  },
+  "Mira": {
+    ja: {
+      greet: ["……何？ 用があるなら言いなさい", "あたしはミラ。舐めてかかると痛い目見るわよ"],
+      talk: [
+        ["女だからって、舐めないで", "* {name}は コバルトブルーの瞳で きっと見返した。\n　気が強く、引く気配はない。"],
+        ["ツンとしてる？ 別に、普通よ", "* {name}は ふん、と鼻を鳴らした。\n　斑柄の髪が さらりと揺れた。"],
+        ["あたしの爪、綺麗でしょう", "* {name}は コバルトブルーの爪を 見せつけた。\n　自信たっぷりだ。"]
+      ],
+      pet: [
+        ["……ちょっと、何のつもり？", "* {name}を なでた。\n　ハイエナの耳が ぴくりと動いた。"],
+        ["……まあ、悪くはないけど", "* {name}を なでた。\n　ツンとしつつも、振り払いはしない。"],
+        ["ふん、特別よ", "* {name}を なでた。\n　けついが みちてくる。"]
+      ]
+    },
+    en: {
+      greet: ["...What? If you need something, say it.", "I'm Mira. Underestimate me and you'll regret it."],
+      talk: [
+        ["Don't look down on me just because I'm a woman.", "* {name} stared back with cobalt blue eyes.\n　Strong-willed, with no sign of backing down."],
+        ["Aloof? I'm just being normal.", "* {name} gave a small huff.\n　Her spotted hair swayed softly."],
+        ["My nails are beautiful, aren't they?", "* {name} showed off her cobalt blue nails.\n　She is full of confidence."]
+      ],
+      pet: [
+        ["...Hey, what do you think you're doing?", "* You petted {name}.\n　Her hyena ears twitched."],
+        ["...Well, it's not bad, I guess.", "* You petted {name}.\n　Aloof as she is, she doesn't shake you off."],
+        ["Hmph. This is special, you know.", "* You petted {name}.\n　You are filled with determination."]
+      ]
+    },
+    ko: {
+      greet: ["……뭐야? 볼일 있으면 말해.", "나는 미라. 얕봤다간 큰코다칠 거야."],
+      talk: [
+        ["여자라고 얕잡아 보지 마.", "* {name}은(는) 코발트블루 눈동자로 똑바로 마주 봤다.\n　기가 세고, 물러설 기미가 없다."],
+        ["쌀쌀맞다고? 별로, 평범한데.", "* {name}은(는) 흥, 하고 코웃음 쳤다.\n　얼룩무늬 머리카락이 살랑 흔들렸다."],
+        ["내 손톱, 예쁘지?", "* {name}은(는) 코발트블루 손톱을 보여줬다.\n　자신감이 넘친다."]
+      ],
+      pet: [
+        ["……저기, 무슨 속셈이야?", "* {name}을(를) 쓰다듬었다.\n　하이에나 귀가 움찔 움직였다."],
+        ["……뭐, 나쁘지는 않지만.", "* {name}을(를) 쓰다듬었다.\n　쌀쌀맞으면서도 뿌리치지는 않는다."],
+        ["흥, 특별히 허락하는 거야.", "* {name}을(를) 쓰다듬었다.\n　결의가 차오른다."]
       ]
     }
   },
