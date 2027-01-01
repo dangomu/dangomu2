@@ -2310,6 +2310,7 @@ black and white striped cat-ear knit beanie, oversized black T-shirt, baggy dist
 {
   category: "oc",
   name: "Kasim",
+  promptLocked: true,
   partner: false,
   japanese: "カシム",
   reading: "カシム",
@@ -5075,7 +5076,7 @@ function showTab(tabId) {
     b.setAttribute("aria-selected", b.dataset.tab === tabId ? "true" : "false");
   });
   document.getElementById("messageLabel").textContent = "* " + t(tab.labelKey) + "　" + tab.en;
-  const locked = tabId === "prompt" && character.category === "ou" && !ouPromptUnlocked;
+  const locked = tabId === "prompt" && (character.category === "ou" || character.promptLocked) && !ouPromptUnlocked;
   document.getElementById("copyRow").classList.toggle("show", tabId === "prompt" && !locked && !!(character.prompt && character.prompt.trim()));
   const copyBtn = document.getElementById("copyButton");
   if (copyBtn) copyBtn.textContent = t("copyPrompt");
@@ -5163,7 +5164,7 @@ function stepDetail(dir) {
 /* ---------- copy prompt ---------- */
 function copyPrompt() {
   const character = characters[currentIndex];
-  if (character.category === "ou" && !ouPromptUnlocked) return;
+  if ((character.category === "ou" || character.promptLocked) && !ouPromptUnlocked) return;
   const text = character.prompt || "";
   if (!text.trim()) return;
   const button = document.getElementById("copyButton");
